@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokémon Metagame Evolution Explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <h1>Pokémon Metagame Evolution Explorer (2022–2024)</h1>
+
+  <div id="controls" class="controls">
+    <div class="control-group">
+      <label for="formatSelect">Format:</label>
+      <select id="formatSelect">
+        <option value="Smogon">Smogon VGC</option>
+        <option value="Worlds">Worlds VGC</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="yearRange">Year:</label>
+      <input type="range" id="yearRange" min="2022" max="2024" step="1" value="2022">
+      <span id="yearLabel">2022</span>
+    </div>
+
+    <button id="playButton" class="btn">Play</button>
+
+    <div class="control-group">
+      <label for="typeFilter">Type:</label>
+      <select id="typeFilter">
+        <option value="all">All</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="genFilter">Generation:</label>
+      <select id="genFilter">
+        <option value="all">All</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="rankMode">Trend ranking:</label>
+      <select id="rankMode">
+        <option value="avg">Avg Usage</option>
+        <option value="volatility">Volatility</option>
+        <option value="gap">Format gap</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="compareMode">Format view</label>
+      <select id="compareMode">
+        <option value="year">Selected year</option>
+        <option value="summary">3-year summary</option>
+      </select>
+    </div>
+    
+    <div class="control-group">
+      <label>
+        <input type="checkbox" id="legendaryOnly">
+        Legendary/Mythical only
+      </label>
+    </div>
+
+    <div class="control-group">
+      <label for="topN">Top N (trend):</label>
+      <input type="number" id="topN" min="4" max="24" value="4">
+    </div>
+  </div>
+
+  <div id="layout" class="main-layout">
+    <div class="col-left">
+      <div id="compare" class="view">
+        <div class="view-header">
+          <div class="view-title">Format difference ladder (Smogon vs Worlds)</div>
+          <button id="compareToggle" class="collapse-btn">Collapse</button>
+        </div>
+        <svg id="compareSvg"></svg>
+      </div>
+
+      <div id="stats" class="view">
+        <div class="view-header">
+          <div class="view-title">Stats vs usage (offense / defense by generation)</div>
+          <button id="statsToggle" class="collapse-btn">Collapse</button>
+        </div>
+        <svg id="statsSvg"></svg>
+        <div id="details" class="details"></div>
+      </div>
+    </div>
+
+    <div class="col-right">
+      <div id="overview" class="view view-tight">
+        <div class="view-header">
+          <div class="view-title">Total usage by year &amp; format</div>
+        </div>
+        <svg id="overviewSvg"></svg>
+      </div>
+
+      <div id="trend" class="view">
+        <div class="view-header">
+          <div class="view-title">Usage trends for top Pokémon (small multiples, selected format)</div>
+          <button id="trendToggle" class="collapse-btn">Collapse</button>
+        </div>
+        <div id="trendSummary" class="view-subtitle"></div>
+        <svg id="trendSvg"></svg>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal">
+      <button id="modalClose" class="modal-close">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
